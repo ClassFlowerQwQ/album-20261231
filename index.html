@@ -1,11 +1,11 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>元旦联欢会 · 2026.12.31</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#faf7f0;color:#241f1a;font:15px system-ui,sans-serif}button,a{color:inherit;background:none;border:0;cursor:pointer;text-decoration:none;font:inherit;padding:0}header{height:clamp(340px,45vw,650px);background:#42332a;position:relative;color:white;overflow:hidden}header img,header button,header section{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}section{display:flex;flex-direction:column;justify-content:end;align-items:start;padding:5%;pointer-events:none;background:linear-gradient(20deg,#140700df,transparent 68%)}h1{font:700 clamp(42px,6.3vw,110px) serif;margin:12px 0 18px;letter-spacing:.04em}small{font:bold 14px monospace;letter-spacing:.14em}b{color:#ff663e}nav{position:sticky;top:0;background:#faf7f0;display:flex;align-items:center;gap:2vw;padding:20px 4%;z-index:1}nav button{padding:7px 12px;border-radius:22px}nav button.on{background:#292522;color:white}nav a{margin-left:auto;font-size:22px}main{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 4% 5%}main button{aspect-ratio:1.35;background:#e8e3da;position:relative;overflow:hidden}main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:.35s}main button:hover img{transform:scale(1.035)}dialog{background:#101010;color:white;width:100%;height:100%;max-width:none;max-height:none;padding:0;border:none}dialog[open]{display:flex;flex-direction:column}dialog div{display:flex;align-items:center;justify-content:space-between;padding:0 4%;height:64px}dialog button{font-size:30px;padding:6px 12px}#big{width:100%;flex:1;min-height:0;object-fit:contain;touch-action:pinch-zoom}body:has(dialog[open]){overflow:hidden}p{text-align:center} @media(max-width:760px){main{grid-template-columns:repeat(2,1fr);gap:5px;padding:0 2%}nav{padding:14px 2%;gap:1vw}nav button{padding:7px 10px;font-size:14px}section{padding:7%}header img{object-position:42% center}}
+*{box-sizing:border-box}body{margin:0;background:#faf7f0;color:#241f1a;font:15px system-ui,sans-serif}button,a{color:inherit;background:none;border:0;cursor:pointer;text-decoration:none;font:inherit;padding:0}header{height:clamp(340px,45vw,650px);background:#42332a;position:relative;color:white;overflow:hidden}header img,header button,header section{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}section{display:flex;flex-direction:column;justify-content:end;align-items:start;padding:5%;pointer-events:none;background:linear-gradient(20deg,#140700df,transparent 68%)}h1{font:700 clamp(42px,6.3vw,110px) serif;margin:12px 0 18px;letter-spacing:.04em}small{font:bold 14px monospace;letter-spacing:.14em}b{color:#ff663e}nav{position:sticky;top:0;background:#faf7f0;display:flex;align-items:center;gap:2vw;padding:20px 4%;z-index:1}nav button{padding:7px 12px;border-radius:22px}nav button.on{background:#292522;color:white}nav a{margin-left:auto;font-size:22px}main{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 4% 5%}main button{aspect-ratio:1.35;background:#e8e3da;position:relative;overflow:hidden}main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:.35s}main button:hover img{transform:scale(1.035)}dialog{background:#101010;color:white;width:100%;height:100%;max-width:none;max-height:none;padding:0;border:none}dialog[open]{display:flex;flex-direction:column}dialog div{display:flex;align-items:center;justify-content:space-between;padding:0 4%;height:64px}dialog button{font-size:30px;padding:6px 12px}#big{width:100%;flex:1;min-height:0;object-fit:contain;touch-action:auto;-webkit-touch-callout:default;pointer-events:auto}body:has(dialog[open]){overflow:hidden}p{text-align:center} @media(max-width:760px){main{grid-template-columns:repeat(2,1fr);gap:5px;padding:0 2%}nav{padding:14px 2%;gap:1vw}nav button{padding:7px 10px;font-size:14px}section{padding:7%}header img{object-position:42% center}}
 </style>
 <header id="top"><button aria-label="查看封面" id="cover"></button><section><small><b>●</b> 2026.12.31</small><h1>元旦联欢会</h1><span>330 张照片　 /　08:24 — <span id="end"></span></span></section></header>
 <nav><button class="on">全部</button><button>08:00</button><button>09:00</button><button>10:00</button><a href="#" onclick="scrollTo(0,0);return false" aria-label="回到顶部">↑</a></nav>
 <p id="msg">正在打开相册…</p><main></main>
-<dialog><div><span id="num"></span><a id="save" hidden>下载高清图 ↓</a><button id="closeBtn" aria-label="关闭">×</button></div><img id="big" alt=""><div><button id="prev" aria-label="上一张">←</button><span id="stamp"></span><button id="next" aria-label="下一张">→</button></div></dialog>
+<dialog><div><span id="num"></span><button id="share" style="font-size:15px" hidden>分享图片</button><a id="save" hidden>下载高清图 ↓</a><button id="closeBtn" aria-label="关闭">×</button></div><img id="big" alt=""><div><button id="prev" aria-label="上一张">←</button><span id="stamp"></span><button id="next" aria-label="下一张">→</button></div></dialog>
 <script src="photos.js"></script><script>
 const grid=document.querySelector('main'),dlg=document.querySelector('dialog'),tabs=[...document.querySelectorAll('nav button')],urls=new Map()
 let key,list=photos,pos,full,seq=0,controller
@@ -15,7 +15,13 @@ async function load(id,type='s',signal){
  const r=await fetch(type+'/'+id+'.bin',{signal})
  if(!r.ok)throw Error('network')
  const a=new Uint8Array(await r.arrayBuffer()),data=await crypto.subtle.decrypt({name:'AES-GCM',iv:a.slice(0,12)},key,a.slice(12))
- const u=URL.createObjectURL(new Blob([data],{type:'image/jpeg'}))
+ const blob=new Blob([data],{type:'image/jpeg'})
+ const u=await new Promise((resolve,reject)=>{
+  const reader=new FileReader()
+  reader.onload=()=>resolve(reader.result)
+  reader.onerror=()=>reject(reader.error)
+  reader.readAsDataURL(blob)
+ })
  if(type==='s')urls.set(id,u)
  return u
 }
@@ -30,21 +36,51 @@ function render(i){
  grid.replaceChildren(...list.map(([id],k)=>{const b=document.createElement('button');b.dataset.n=id;b.onclick=()=>b.textContent?thumb(b):show(k);obs.observe(b);return b}))
 }
 tabs.forEach((b,i)=>b.onclick=()=>{render(i);scrollTo(0,document.querySelector('header').offsetHeight)})
-function clearFull(){controller?.abort();URL.revokeObjectURL(full);save.hidden=true;big.removeAttribute('src');seq++}
+const wechat=/MicroMessenger/i.test(navigator.userAgent), touch=navigator.maxTouchPoints>0||wechat
+const shareBtn=document.getElementById('share')
+let photoFile
+function clearFull(){controller?.abort();photoFile=null;shareBtn.hidden=true;full=null;save.removeAttribute('href');save.hidden=true;big.removeAttribute('src');seq++}
 async function show(k,items=list){
  clearFull();controller=new AbortController();const token=seq
  pos=(k+items.length)%items.length;const [id,,,time]=items[pos]
  num.textContent=(pos+1)+' / '+items.length;stamp.textContent=time+' · 加载中'
  if(urls.has(id))big.src=urls.get(id)
  if(!dlg.open)dlg.showModal()
- try{const u=await load(id,'p',controller.signal);if(token!==seq)return URL.revokeObjectURL(u)
- big.src=save.href=full=u;save.download='20261231-'+id+'.jpg';save.hidden=false;stamp.textContent=time}
+ try{const u=await load(id,'p',controller.signal);if(token!==seq)return
+ big.src=save.href=full=u;save.download='20261231-'+id+'.jpg';save.hidden=false;stamp.textContent=touch?'长按图片保存高清图':time
+ if(wechat)save.textContent='保存高清图'
+ if(touch&&navigator.canShare&&navigator.share){
+  const raw=atob(u.split(',')[1])
+  photoFile=new File([Uint8Array.from(raw,c=>c.charCodeAt(0))],save.download,{type:'image/jpeg'})
+  shareBtn.hidden=!navigator.canShare({files:[photoFile]})
+ }
+ }
  catch{if(token===seq)stamp.textContent='加载失败，点击重试'}
 }
-stamp.onclick=()=>show(pos);prev.onclick=()=>show(pos-1);next.onclick=()=>show(pos+1);closeBtn.onclick=()=>dlg.close();dlg.onclose=clearFull
+shareBtn.onclick=async()=>{
+ try{await navigator.share({files:[photoFile]})}
+ catch(e){if(e.name!=='AbortError')stamp.textContent='请长按图片保存'}
+}
+save.onclick=e=>{
+ if(!wechat)return
+ e.preventDefault()
+ if(!shareBtn.hidden){shareBtn.click();return}
+ stamp.textContent='长按图片，选择「保存图片」'
+}
+stamp.onclick=()=>{if(save.hidden)show(pos)};prev.onclick=()=>show(pos-1);next.onclick=()=>show(pos+1);closeBtn.onclick=()=>dlg.close();dlg.onclose=clearFull
 dlg.onkeydown=e=>{if(e.key==='ArrowRight')next.click();if(e.key==='ArrowLeft')prev.click()}
-let x;big.ontouchstart=e=>x=e.touches.length===1?e.touches[0].clientX:null
-big.ontouchend=e=>{if(x===null)return;const dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>55)show(pos-Math.sign(dx))}
+let swipe
+big.addEventListener('touchstart',e=>{
+ const t=e.touches[0]
+ swipe=e.touches.length===1?{x:t.clientX,y:t.clientY,start:performance.now()}:null
+},{passive:true})
+for(const name of ['touchcancel','contextmenu'])big.addEventListener(name,()=>{swipe=null},{passive:true})
+big.addEventListener('touchend',e=>{
+ const from=swipe;swipe=null
+ if(!from||performance.now()-from.start>450||window.visualViewport?.scale>1.05)return
+ const t=e.changedTouches[0],dx=t.clientX-from.x
+ if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(t.clientY-from.y)*1.4)show(pos-Math.sign(dx))
+},{passive:true})
 cover.onclick=()=>{render(0);show(272)}
 async function start(){
  try{
